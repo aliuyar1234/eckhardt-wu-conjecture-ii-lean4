@@ -1,6 +1,6 @@
 # Verification of the counterexample to Problem LXXXVI
 
-[Preprint](https://doi.org/ZENODO_DOI_PLACEHOLDER) · [Proof revision](https://github.com/aliuyar1234/eckhardt-wu-conjecture-ii-lean4/tree/GITHUB_COMMIT_PLACEHOLDER) · [Public theorem](Audit.lean#L12-L73)
+[Preprint](https://doi.org/10.5281/zenodo.25697868) · [Proof revision](https://github.com/aliuyar1234/eckhardt-wu-conjecture-ii-lean4/tree/ac7b85ff3b59bf5ce78ef59485b618465585c62d) · [Public theorem](Audit.lean#L12-L73)
 
 ## Statement
 
@@ -192,3 +192,7 @@ awk -F '`' '/^\| `/ && length($4) == 64 {print $4 "  " $2}' VERIFICATION.md | sh
 | `lake-manifest.json` | `d72e8c0907d88ba1920616c070cff9b6cb490503bf9022979444b79c476e3df0` |
 | `lakefile.toml` | `67928b7deece7b0d0d44aff8ecca8cfebcb6a8df8d0de1967ce357b4d7d617cf` |
 | `verify.sh` | `78cd3008e344bc92b1a98735742364306cc9bdcf6d102376e3ec2988a57320e0` |
+
+## Independent coordinator replay (December 27, 2026)
+
+An independent clean-room rebuild on a separate Boat Linux x86-64 VM (`bx_qd32wk3k`, confirmed stopped) from the exact 111 source/build inputs passed `lake build` (6,719 jobs), strict standalone `Audit.lean`, `GroupAudit.lean`, and `Inspect.lean` (283 public constants, 0 project constants, 1,811 declarations checked), `lake env leanchecker -v EW Audit GroupAudit Inspect` (all 107 modules, 2m46s), and `lake env leanchecker --fresh -v Audit` (9m30s, exit 0).

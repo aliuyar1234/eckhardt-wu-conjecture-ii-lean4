@@ -2,7 +2,7 @@
 
 Ali Uyar · Independent Researcher, Austria · [ORCID](https://orcid.org/0009-0005-7490-8446) · December 27, 2026
 
-[Preprint](PAPER.pdf) · [LaTeX source](PAPER.tex) · [DOI](https://doi.org/ZENODO_DOI_PLACEHOLDER) · [Project page](https://aliuyar.dev/math/eckhardt-wu-conjecture-ii/) · [Verification](VERIFICATION.md)
+[Preprint](PAPER.pdf) · [LaTeX source](PAPER.tex) · [DOI](https://doi.org/10.5281/zenodo.25697868) · [Project page](https://aliuyar.dev/math/eckhardt-wu-conjecture-ii/) · [Verification](VERIFICATION.md)
 
 There is a finitely generated elementary amenable group $G$ of exponential growth with
 
@@ -20,7 +20,7 @@ Two towers of projections of heights $k$ and $k+1$ join these local conjugations
 
 ## Proof and scope
 
-Start with [`eckhardt_wu_counterexample`](https://github.com/aliuyar1234/eckhardt-wu-conjecture-ii-lean4/blob/GITHUB_COMMIT_PLACEHOLDER/Audit.lean#L12-L73) in [Audit.lean](Audit.lean). The theorem gives the group, the growth estimates, the universal property of the regular completion and the decomposition-rank upper bound for both the regular algebra and every full realization.
+Start with [`eckhardt_wu_counterexample`](https://github.com/aliuyar1234/eckhardt-wu-conjecture-ii-lean4/blob/ac7b85ff3b59bf5ce78ef59485b618465585c62d/Audit.lean#L12-L73) in [Audit.lean](Audit.lean). The theorem gives the group, the growth estimates, the universal property of the regular completion and the decomposition-rank upper bound for both the regular algebra and every full realization.
 
 The paper proves the lower bound using the quotient onto $C(\mathbb T)$ and identifies $H$ with Hall’s universal locally finite group. These two steps are separate from the formal theorem. Appendix B maps the proof to the [Lean modules](EW/).
 
