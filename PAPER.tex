@@ -1,0 +1,1032 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in,letterpaper]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,microtype,xcolor}
+\definecolor{ink}{RGB}{19,67,103}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink,
+  pdftitle={Finite decomposition rank without polynomial growth},
+  pdfauthor={Ali Uyar}]{hyperref}
+\usepackage{bookmark}
+\emergencystretch=2em
+\raggedbottom
+\clubpenalty=8000
+\widowpenalty=8000
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{remark}[theorem]{Remark}
+\DeclareMathOperator{\Alt}{Alt}
+\DeclareMathOperator{\Ad}{Ad}
+\DeclareMathOperator{\dr}{dr}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\C}{\mathbb C}
+\newcommand{\T}{\mathbb T}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathcal A}
+\newcommand{\B}{\mathcal B}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\numberwithin{equation}{section}
+\newcommand{\code}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\detokenize{#1}}}
+\title{\textbf{Finite decomposition rank\\[2pt]without polynomial growth}\\[4pt]
+\large A counterexample to Eckhardt--Wu Conjecture II}
+\author{Ali Uyar\\
+\small Independent Researcher, Austria\\
+\small \href{https://orcid.org/0009-0005-7490-8446}{ORCID 0009-0005-7490-8446}
+\quad $\cdot$ \quad \href{https://aliuyar.dev}{aliuyar.dev}}
+\date{December 27, 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+We construct a finitely generated elementary amenable group of
+exponential growth whose group $C^*$-algebra has decomposition rank
+one. It is a semidirect product of Hall's universal locally
+finite group by the integers. On each finite set the shift agrees with conjugation. For any finite
+group, we can also arrange arbitrarily long strings of independent
+copies along a shift orbit. We use these strings to construct
+two towers of projections of consecutive heights. Matching finite
+characters lets us absorb the remainder in operator norm. The towers
+join local conjugacies into a two-colour approximation whose return
+map is contractive on the entire finite-dimensional algebra.
+\end{abstract}
+
+\noindent\small\textbf{MSC 2020.} 46L05, 20F50. \quad
+\textbf{Keywords.} Decomposition rank, group $C^*$-algebras, growth.\par
+\noindent\textbf{Preprint and Lean sources.} \doi{ZENODO_DOI_PLACEHOLDER}
+\quad $\cdot$ \quad \href{https://aliuyar.dev/math/eckhardt-wu-conjecture-ii/}{Project page}\\
+\url{https://github.com/aliuyar1234/eckhardt-wu-conjecture-ii-lean4}\par
+\medskip\noindent\textbf{Status.} Lean 4 verifies the group construction, growth estimates and
+decomposition-rank upper bound. Appendix~\ref{audit} gives the precise scope.
+Independent human peer review is pending.\par\normalsize
+
+\section{The question}
+
+Eckhardt and Wu \cite[Conjecture II, p.~3]{EW} propose the following
+equivalence for every finitely generated elementary amenable group $G$.
+\[
+ G\text{ is virtually nilpotent}
+ \quad\Longleftrightarrow\quad
+ \dr C^*(G)<\infty .
+\]
+Eckhardt, Gillaspy and McKenney proved the forward implication
+\cite[preprint, Theorem~6.4]{EGM}. Schafhauser, Tikuisis and White
+\cite[Problem LXXXVI, p.~74]{STW} ask whether finite decomposition
+rank is equivalent to polynomial growth in this class.
+
+\begin{theorem}\label{main}
+There are a countable locally finite group $H$ and an automorphism
+$\alpha$ of $H$ for which $G=H\rtimes_\alpha\Z$ is finitely generated,
+elementary amenable and of exponential growth. It is not virtually nilpotent, and
+\[
+             \dr C^*_\lambda(G)=\dr C^*(G)=1 .
+\]
+\end{theorem}
+
+This disproves the reverse implication and answers Problem LXXXVI (86)
+negatively. It answers the existence question of Eckhardt, Gillaspy
+and McKenney \cite[Question~7.1]{EGM} affirmatively.
+
+\paragraph{The upper bound.}
+Write $T$ for the generator acting by $\alpha$. Strong
+quasidiagonality and finite nuclear dimension together do not imply
+finite decomposition rank in general \cite{E26}. We construct
+approximations whose outgoing map is contractive on the entire
+finite-dimensional algebra.
+
+For a finite subgroup $F\le H$ we place $F$
+in a finite-dimensional coefficient algebra $D$ such that $T$ is
+arbitrarily close to $bV$ with $b$ unitary in $D$ and $V$ commuting
+with $D$. The augmentation character of $H$ precludes a direct use
+of nontrivial cyclic towers summing to the unit of $C^*(H)$. Instead
+we work on a projection which acts as the identity on the differences
+$x-1$ that matter. This freedom lets us alter the shift on the
+complement without disturbing the prescribed coefficients.
+
+\paragraph{The lower bound.}
+The quotient $G\to\Z$ induces a surjection $\pi\colon C^*(G)\to
+C(\T)$ sending $T$ to the coordinate function. Thus $\dr C^*(G)\ge1$
+by \cite[3.3(iii), 3.4]{KW}. Here is a direct argument. If rank zero
+were possible, take a single-colour approximation $\varphi\psi$
+within $1/3$ on $1,T$, with finite-dimensional intermediate algebra
+$D$. Write $\rho=\pi\varphi$. Then $1\ge\rho(1)\ge\rho\psi(1)>2/3$.
+For each $z\in\T$, the functional $d\mapsto\rho(d)(z)/\rho(1)(z)$
+is a state preserving orthogonality of positive elements. It takes
+values zero or one on projections, by testing a projection against
+its complement. By connectedness these values are independent of $z$.
+Projections span $D$, so $\rho\psi(T)$ is a constant multiple of the
+positive function $\rho(1)$. Such a function cannot approximate the
+coordinate within $1/3$ at both $1$ and $-1$.
+
+\section{A finite permutation construction}\label{gadget}
+We need two adjacent copies of a finite group to generate the next
+stage, with their embeddings agreeing on the preceding stage. We also
+need room on one sheet for independent finite subgroups.
+Multiply permutations from right to left. Write $J=\{0,1,2,3\}$
+and let $L$ be a nonabelian finite simple group of even order $m\ge16$.
+Set
+\[
+ B=\Alt(J\times L),\qquad C=\Alt(J\times B).
+\]
+Embed $L$ in $B$ and $B$ in $C$ by four simultaneous copies of their
+left regular permutations, denoted $\lambda_L$ and $\lambda_B$.
+On a single copy each left translation by an element of $L$ is even,
+since the sign is a homomorphism to a group of order two. In $B$ put
+\[
+ D=\{(a,a,a,\rho): a\text{ is a left translation of }L,\
+                          \rho\in\Alt(L)\}.
+\]
+In particular $D$ contains $\lambda_L(L)$ and all even permutations
+supported on sheet $3$.
+
+\begin{lemma}\label{triple}
+On a finite set with at least three points, the 3-cycles associated to
+the edges of a connected 3-uniform hypergraph generate the alternating
+group.
+\end{lemma}
+\begin{proof}
+Begin with an edge. Suppose all even permutations on a set $Y$ of at
+least three vertices are available. An edge with two old vertices and a
+new vertex gives all 3-cycles using the new vertex and a pair from $Y$,
+by transitivity on unordered pairs and inversion. For two new vertices
+$u,v$, obtain $(y\,u\,v)$ for every $y\in Y$. For $y\ne y'$ the product
+$(y\,u\,v)(y'\,u\,v)^{-1}$ is a 3-cycle on $\{y,y',u\}$. Apply the
+one-vertex case twice. Connectivity finishes the induction, since
+3-cycles generate the alternating group.
+\end{proof}
+
+\begin{lemma}\label{switch}
+There exists an involution $s\in C$ such that
+\begin{equation}\label{switch-eq}
+ [s,\lambda_B(D)]=1,\qquad
+ C=\langle\lambda_B(B),s\lambda_B(B)s^{-1}\rangle .
+\end{equation}
+The support of $s$ on sheet $3$ of $J\times B$ is exactly $\{3\}\times D$.
+\end{lemma}
+\begin{proof}
+Choose an involution $h\ne1$ in $L$, an element $k\notin\{1,h\}$, and
+$f=(1\,h\,k)$. No nonidentity left translation commutes with $f$.
+Such a translation would have to act freely on its three-point support,
+making the orbit of $1$ a subgroup of order three containing $h$.
+
+Let $g$ rotate sheets by $r=(0\,1\,2\,3)$, applying $f$ on the move
+from $0$ to $1$ only. It is even because $m$ is even. The entries of
+$g(a,a,a,\rho)g^{-1}$ are $\rho,faf^{-1},a,a$. Equality of the first
+three forces $a=1$ and $\rho=1$. Hence $D\cap gDg^{-1}=\{1\}$.
+
+Number $J\times L$ in order by sheets from $1$ to $N=4m$. Set
+\[
+ b=(1\,2\,\dots\, N-1),\qquad c=(1\,2\,N).
+\]
+These even permutations generate $B$ by Lemma~\ref{triple}, applied to
+the conjugates of $c$ by powers of $b$. For $1\le j\le3$ let $u_j$
+exchange sheets $0,j$ without changing the second coordinate. These
+are even. We claim the seven cosets in
+\[
+       S_0=D\cup Db\cup Dg\cup Dgc\cup\bigcup_{j=1}^3 Du_j
+\]
+are disjoint, and $S_0\cap gS_0=\{g\}$.
+
+To check the claim, a permutation following a prescribed permutation
+of the sheets at all but at most four points has a unique such
+prescription, since $m>8$. The prescriptions here are $1,1,r,r$ and
+$(0\,j)$ for $1\le j\le3$. The repeated pairs are disjoint since $b$
+and $gcg^{-1}$ each move a point between sheets. Left multiplication
+by $g$ multiplies the prescription on the left by $r$. No transposition
+$(0\,j)$ belongs to $\langle r\rangle$, and the product of two distinct
+ones is a 3-cycle. Thus the only possible common prescription is $r$.
+If $a g c^i=g a' b^j$ with $a,a'\in D$ and $i,j\in\{0,1\}$, then
+$c^i b^{-j}=g^{-1}a^{-1}g a'$ preserves each sheet. Each of $c,b^{-1}$
+and $cb^{-1}$ changes some sheet, as is seen for the latter two on the
+first point of sheet $1$. Thus $i=j=0$, and the trivial intersection
+above forces $a=a'=1$.
+
+Define $s$ as the product, for $a\in D$, of the swaps
+\begin{align*}
+ (0,a)&\longleftrightarrow(0,ab),&
+ (0,ag)&\longleftrightarrow(0,agc),\\
+ (0,au_j)&\longleftrightarrow(j,a) &&(1\le j\le3).
+\end{align*}
+They are disjoint by the claim. Their number $5|D|$ is even.
+Left multiplication by $D$ permutes the swaps, so $s$ has the required
+centralization and support.
+
+Let $M$ denote the subgroup on the right of \eqref{switch-eq}. The
+involution $s$ normalizes $M$, so the commutator of $s$ and
+$\lambda_B(g)s\lambda_B(g)^{-1}$ belongs to $M$. Their supports meet
+only at $(0,g)$, by the claim and $D\cap gD=\varnothing$. Their
+commutator is consequently a 3-cycle on that point and its two partners
+$(0,gc),(0,gb)$. Translation yields every triple $\{x,xc,xb\}$ on
+sheet zero. This hypergraph is connected since $b,c$ generate $B$.
+Lemma~\ref{triple} supplies all even permutations on sheet zero.
+
+Conjugation by $s$ supplies all even permutations on the image of
+sheet zero. This image still meets sheet zero, since $[B:D]>3$
+(the sheet permutations alone give 24 cosets), and meets each other
+sheet. Its $\lambda_B(B)$-translates still meet sheet zero and cover
+the other sheets. Lemma~\ref{triple} now gives $M=C$.
+\end{proof}
+
+\section{The group and its independent strings}\label{group}
+
+Let $B_{-1}=\Alt(5)$ and $B_{n+1}=\Alt(J\times B_n)$ for $n\ge-1$.
+Identify each group with its image under the four-copy regular
+embedding. All stages are nonabelian simple and of even order.
+Apply Lemma~\ref{switch} with $L=B_{n-1}$, writing $D_n\le B_n$
+and $s_n\in B_{n+1}$ for its objects. Set
+\[
+             t_0=1,\qquad t_{n+1}=t_n s_n\in B_{n+1}.
+\]
+For explicit choices throughout, one can order the initial permutations
+lexicographically, propagate these orders to the next permutation
+tables, and take the first permissible $h,k$ in the proof of
+Lemma~\ref{switch}. The argument works with every such choice.
+
+On $B_{n-1}$, conjugation by $t_{n+1}$ agrees with conjugation by $t_n$
+since $s_n$ centralizes $B_{n-1}$. On $U=\bigcup_{n\ge0}B_n$ the
+formula $\theta(x)=t_{n+1}xt_{n+1}^{-1}$ for $x\in B_n$ therefore
+defines an injective endomorphism. Equation~\eqref{switch-eq} implies
+\begin{equation}\label{generation}
+ B_{n+1}=\langle B_n,\theta(B_n)\rangle,\qquad
+ B_n=\langle\theta^i(B_0):0\le i\le n\rangle.
+\end{equation}
+Let $H$ be the direct limit of successive copies of $U$ under $\theta$.
+Write $[x,k]=[\theta(x),k+1]$ for $x\in U$, $k\ge0$, and multiply
+representatives at a common level.
+Then $\alpha[x,k]=[\theta(x),k]$ is an automorphism with inverse
+$[x,k]\mapsto[x,k+1]$. Identify $U$ with level zero. Define
+\[
+ G=H\rtimes_\alpha\Z,\qquad TxT^{-1}=\alpha(x)\quad(x\in H).
+\]
+
+\begin{prop}\label{growth}
+The group $H$ is countably infinite, simple and locally finite. The group $G$
+is finitely generated, elementary amenable and not virtually nilpotent.
+Some $a\in B_0$ makes $T,aT$ free semigroup generators. The generating
+set $S=\{xT:x\in B_0\}$ satisfies $|S^n|\ge 2^n$ for every $n\ge0$.
+For every finite generating set $Y$ and $C,d\in\mathbb N$, some
+$n$ satisfies
+\[
+ \big|(\{1\}\cup Y\cup Y^{-1})^n\big|>C(n+1)^d .
+\]
+\end{prop}
+\begin{proof}
+The subgroups $K_n=\alpha^{-n}(B_{2n})$ increase and exhaust $H$ by
+\eqref{generation}. Each is finite simple and their orders grow strictly. In particular $H$ is countable.
+A nontrivial normal subgroup of $H$ meets every sufficiently large
+$K_n$ nontrivially, hence contains it. This proves the assertions on
+$H$. The action of $H$ on any finite coset space of $G$ is trivial,
+since an infinite simple group has no nontrivial finite image.
+Every finite-index subgroup of $G$ therefore contains $H$, hence
+contains the nonabelian simple group $B_0$ and cannot be nilpotent.
+A directed union of finite groups followed by an extension by
+$\Z$ gives elementary amenability. Equation~\eqref{generation} and
+the definition of the limit give $G=\langle B_0,T\rangle$.
+
+Some $a\in B_0$ satisfies $\alpha^n(a)\notin B_{n-1}$ for all $n\ge1$.
+Indeed, failure at one index for a given $a$ would persist at every larger
+index. Failure for every $a$ would give one common index, by finiteness of
+$B_0$, contradicting \eqref{generation} and strict growth. In particular
+$a\ne1$. A word of length $l$ in $T,aT$ has coefficient before $T^l$
+equal to
+\[
+ a^{\epsilon_0}\alpha(a)^{\epsilon_1}\cdots
+       \alpha^{l-1}(a)^{\epsilon_{l-1}},\qquad \epsilon_i\in\{0,1\}.
+\]
+If two such words agreed, cancel their common tail after the last
+differing bit. Equality would place that translate in the earlier
+subgroup or force $a=1$ for bit zero. The cyclic degree distinguishes
+different lengths.
+
+Since $T\in S$ and $(xT)T^{-1}=x$, the set $S$ generates $G$.
+The two free generators belong to $S$, giving the stated bound.
+For $U_Y=\{1\}\cup Y\cup Y^{-1}$ choose $m\ge1$ with $S\subseteq U_Y^m$.
+A polynomial bound at every radius would imply
+\[
+  2^n\le |S^n|\le |U_Y^{mn}|\le C(mn+1)^d
+       \le C(m+1)^d(n+1)^d .
+\]
+This fails for large $n$, since the ratio of successive terms of
+$2^n/(n+1)^d$ tends to two. Rounding up also excludes real
+nonnegative constants and exponents.
+\end{proof}
+
+\begin{remark}
+No nonzero power of $\alpha$ is inner, since inner
+automorphisms of $H$ have finite order whereas the displayed translates
+never repeat. Thus $C_G(H)=1$. Every normal subgroup meeting $H$
+trivially centralizes $H$, so every quotient by a nontrivial normal
+subgroup is cyclic.
+\end{remark}
+
+\begin{lemma}\label{local}
+Every finite group embeds into $H$, and any specified isomorphism
+between finite subgroups of $H$ is implemented by conjugation in $H$.
+In particular an embedding of a subgroup of a finite group extends to
+an embedding of the whole finite group. On any finite subset of $H$, $\alpha$
+and all its powers can each be implemented by a conjugation in $H$.
+\end{lemma}
+\begin{proof}
+Use a doubled regular permutation representation at a large stage
+for the embedding. For the conjugation, shift the two subgroups
+into a common $B_n$. On $J\times B_n$ they act freely, so one can
+match their orbits equivariantly according to the given isomorphism.
+The resulting permutation may be odd. Its conjugation nevertheless
+induces an automorphism of $B_{n+1}$. Applied to group elements on
+each of four sheets this automorphism gives an even permutation in
+$B_{n+2}$ implementing the required isomorphism on the embedded groups.
+Shift back. To extend an embedding, first embed the larger group and
+then correct its restriction by conjugation. Apply the conjugation
+statement to the restriction of any power of $\alpha$ to the subgroup
+generated by the finite set.
+\end{proof}
+
+These properties identify $H$ with Hall's universal locally finite
+group \cite{Hall}. Uniqueness follows by extending isomorphisms of
+finite subgroups back and forth along enumerations of the two groups.
+
+\begin{lemma}[Independent strings]\label{strings}
+Let $F\le H$ and $A$ be finite groups, and let $r\ge1$. There is an
+embedding $F\times A^r\to H$ equal to inclusion on $F$ such that
+$\alpha$ maps each element of copy $i$ to the corresponding element
+of copy $i+1$ for $0\le i<r-1$.
+\end{lemma}
+\begin{proof}
+Shift forward so that $F$ and its first $r$ backward translates
+lie in $P=B_k$ for some $k$. Choose $n\ge k+r$ with $n\ge r|P|$.
+The sets $t_n^iP$ for $0\le i<r$ in $B_n$ are disjoint. Otherwise
+$t_n^j\in P$ for some $1\le j<r$ and $t_n^{j|P|}=1$. But conjugation
+by $t_n$ implements the first $j|P|$ steps of the orbit of $a$ in
+Proposition~\ref{growth}, as the inputs lie in $B_{n-1}$. This would
+contradict the escape of $\alpha^{j|P|}(a)$.
+
+By increasing $n$ we may choose $y_c\in B_n$ for $c\in A$ so that
+\[
+               t_n^i p y_c,\qquad i<r,\quad p\in P,\quad c\in A,
+\]
+are all distinct and avoid $D_n$. Indeed, put $u=r|P|$. Avoiding
+$D_n$ excludes at most $u|D_n|$ choices at each step. Avoiding earlier
+columns excludes at most $u^2|A|$ more. We have
+$[B_n:D_n]\ge |B_{n-1}|$ by simultaneous left translations on just
+the first two sheets. Two such permutations have quotient in $D_n$
+only when they coincide. Thus the desired choice is possible for all
+sufficiently large $n$.
+
+In $B_{n+1}$ let $(a_i)_{i<r}\in A^r$ act by
+\[
+          (3,t_n^i p y_c)\longmapsto (3,t_n^i p y_{a_i c})
+\]
+and fix all other points. This is even because $|P|$ is even.
+An element $x\in F$ permutes the points of column $c$ at level $i$
+by replacing $p$ with $\alpha^{-i}(x)p$, since
+$t_n^{-i}xt_n^i=\alpha^{-i}(x)$ there. Hence the action commutes
+with $F$. It is faithful and meets $F$ trivially since a nonidentity
+member of $F$ also moves points on sheet zero.
+
+On these permutations $\alpha$ is conjugation by $t_{n+1}$, since they
+belong to $D_{n+1}$ and $s_{n+1}$ centralizes its image. On the chosen
+points $s_n$ acts trivially, so $t_{n+1}=t_n s_n$ advances each level
+before the last by one. This proves the shift rule. Undo the initial
+shift to obtain the desired embedding.
+\end{proof}
+
+\section{Reducing the approximation to a tower lemma}\label{patch}
+
+Use the group elements themselves for the canonical unitaries, put
+$\B=C^*(G)$ and let $\A=\C[H]\subset\B$ be the algebraic coefficient
+span. Each finite subset of $\A$ is contained in the algebra of a finite
+subgroup. In particular continuous functional calculus of a normal
+coefficient and the polar unitary of an invertible coefficient remain
+in $\A$. Write $\alpha$ also for $\Ad T$ and $\tau$ for the coefficient
+at the identity. The regular realization and its full universal
+property are verified directly in Appendix~\ref{regular}. For $E\le H$
+finite write
+\[
+             e_E=|E|^{-1}\sum_{x\in E}x,\qquad p_E=1-e_E .
+\]
+These are projections. The augmentation sends each group element to $1$.
+For $x\in E$ one has $xe_E=e_Ex=e_E$. Thus if $E\le K$ then
+$p_E\le p_K$. Every element
+of $\C[E]$ of augmentation zero is supported on $p_E$ on both sides.
+
+\begin{lemma}[Two towers]\label{towers}
+For every $\delta>0$ there is $k\ge1$ with $2\pi/k\le\delta$ such
+that, for every finite subgroup $E\le H$, there are orthogonal
+projections $r_i\in\A$ commuting with $\C[E]$ and unitaries $z,U$
+in $\A$ with the following properties. The indices are two cycles
+of lengths $k,k+1$, with successor denoted by $i^+$. Writing $p=\sum_i r_i$,
+\begin{align}
+ pp_E&=p_E,\qquad zp_E=p_Ez=p_E, \nonumber\\
+ [U,\C[E]]&=0,\qquad \norm{U-1}\le\delta,\qquad
+ \Ad U\,\Ad z\,\alpha(r_i)=r_{i^+}.                     \label{tower-eq}
+\end{align}
+Zero projections are allowed.
+\end{lemma}
+
+Sections~\ref{open}--\ref{absorb} prove the lemma. We first use it
+to patch finite representations. We need the heights before choosing
+$E$, since the paths along the two cycles determine the coefficients
+that $E$ must contain.
+
+\begin{prop}\label{patch-prop}
+For each finite subgroup $F\le H$ and $\eps>0$ there are a
+finite-dimensional unital $D\subset\A$ containing $F$, a unitary $b'\in D$
+and a unitary $V\in\B$ commuting with $D$ such that
+\begin{equation}\label{local-circle}
+ \norm{T-b'V}<\eps,\qquad
+ \tau(d V^l)=0\quad(d\in D,\quad l\in\Z\setminus\{0\}).
+\end{equation}
+\end{prop}
+\begin{proof}
+Choose $0<\delta<\min\{1/3,\eps/6\}$ and take
+$k$ from Lemma~\ref{towers}. By Lemma~\ref{local} choose $b\in H$
+implementing $\alpha$ on $\alpha^j(F)$ for $|j|\le k+1$. Let $P$ be
+the finite subgroup generated by these subgroups and $b$. For $h=k,k+1$
+choose $v_h\in H$ implementing $\alpha^{-h}$ on $P$. The unitary
+$w_h=v_h b^h$ centralizes $\alpha^{-i}(F)$ for $0\le i\le h$, since
+$b^h$ carries each such element to its $h$th translate. Join $1$ to
+$w_h$ by a path $w_h(t)$ of Lipschitz constant at most $\pi$ in the
+algebra of its finite cyclic group. Use $\exp(\ii t A_h)$ for a
+self-adjoint argument $A_h$ of norm at most $\pi$ on the finite
+spectrum of $w_h$. This path centralizes the same subgroups.
+
+For $0\le j\le h$ put
+\[
+ \phi_{h,j}(a)=\alpha^j\left(w_h(j/h)\, b^{-j} a b^j\, w_h(j/h)^*\right),
+                 \qquad a\in P.
+\]
+These are unitary representations fixing $F$ pointwise. At $j=h$
+the inner expression is $v_h a v_h^*=\alpha^{-h}(a)$, so
+$\phi_{h,h}=\phi_{h,0}$. Cancellation of powers of $b$ leaves only the
+path increment, giving
+\begin{equation}\label{increment}
+ \norm{\alpha(\phi_{h,j}(a))-\phi_{h,j+1}(bab^{-1})}
+           \le 2\pi/h\qquad (0\le j<h).
+\end{equation}
+For each cycle index $i=(h,j)$ write $\phi_i=\phi_{h,j}$. Choose
+$E$ finite containing $F$ and the group supports of all $\phi_i(a)$
+and $\alpha(\phi_i(a))$ for $a\in P$. All are coefficient unitaries of
+augmentation one, so their differences from $1$ are supported on $p_E$.
+
+Take the projections of Lemma~\ref{towers} for this $E$. Define
+\[
+                  \Phi(a)=(1-p)+\sum_i r_i\phi_i(a).
+\]
+This is a unitary representation of $P$ since the $r_i$ are orthogonal
+and commute with the coefficients used. It fixes $F$ since $p(x-1)=x-1$
+for $x\in F$. In the identity
+\[
+ \alpha(\Phi(a))-1=\sum_i\alpha(r_i)\big(\alpha(\phi_i(a))-1\big)
+\]
+each summand is supported on $p_E$ on both sides. Indeed the factors
+commute and the second has this support. Consequently $\Ad z$ fixes the
+entire expression, even though $z$ need not be near $1$. It fixes
+$\alpha(\phi_i(a))$ as well. Using \eqref{tower-eq} gives
+\[
+ \Ad U\,\alpha(\Phi(a))=1+\sum_i r_{i^+}\big(\alpha(\phi_i(a))-1\big).
+\]
+Subtract $\Phi(bab^{-1})$ and reindex. The resulting differences are on
+orthogonal blocks, so their sum has norm at most $2\pi/k$ by
+\eqref{increment}. Removing $\Ad U$ costs at most $2\delta$. Hence
+\begin{equation}\label{covariance}
+       \max_{a\in P}\norm{\alpha(\Phi(a))-\Phi(bab^{-1})}\le3\delta.
+\end{equation}
+
+Set $d_0=|P|^{-1}\sum_{a\in P}\Phi(bab^{-1})\alpha(\Phi(a))^*$.
+Reindexing gives $d_0\alpha(\Phi(a))=\Phi(bab^{-1})d_0$. By
+\eqref{covariance}, $\norm{d_0-1}\le3\delta$. For any $d$ with $\eta=\norm{d-1}<1$, the element $d$ is
+invertible and $(1-\eta)1\le |d|\le(1+\eta)1$, using
+$\norm{d^{-1}}\le(1-\eta)^{-1}$. Its polar unitary $v$ satisfies
+$\norm{v-d}=\norm{1-|d|}\le\eta$. In particular the polar unitary
+$v$ of $d_0$ satisfies $\norm{v-1}\le6\delta<\eps$. The unitary still intertwines, because $d_0^*d_0$
+commutes with the source representation. It belongs to $\A$. Thus
+\[
+       D=\operatorname{span}_{\C}\Phi(P),\qquad
+       b'=\Phi(b),\qquad V=\Phi(b)^*v T
+\]
+satisfy \eqref{local-circle}. Indeed $D$ is a finite-dimensional
+$*$-algebra and the intertwining identity gives $[V,D]=0$. Also
+$b'V=vT$, and $dV^l$ has group support in cyclic degree $l$.
+\end{proof}
+
+\section{The corner and an open tower}\label{open}
+
+We begin the proof of Lemma~\ref{towers}. Choose $k\ge1$ with
+$2\pi/k\le\delta/4$. Put $r=k$ and choose $J_0\ge1$ so that
+$6/\sqrt{J_0}<\min\{1,\delta/8\}$. By the polar estimate in
+Proposition~\ref{patch-prop} this suffices for the correction in
+Section~\ref{absorb}. Put $N=kJ_0$.
+Now take any prescribed $E$ and let $F$ be a finite subgroup containing
+$\alpha^{-j}(E)$ for $0\le j\le N$. By Lemma~\ref{local} embed
+$\Lambda\rtimes F$ in $H$ extending $F$, where $\Lambda=\{\pm1\}^F$
+and $F$ permutes the coordinates by left translation.
+
+Choose $t$ implementing $\alpha$ on $\alpha^{-1}F$. Choose a finite
+simple subgroup $K$ containing $t$, $\alpha^{-1}F$ and the semidirect
+product, and choose $s$ implementing $\alpha$ on $K$. Write $p=1-e_K$.
+Then $u=ts^{-1}$ centralizes $F$ and conjugates $\alpha K$ onto $K$.
+Since $e_K,e_{\alpha K}\le e_F$, the unitary
+\[
+                    z=p_F+u e_F
+\]
+gives $\beta(p)=p$ for $\beta=\Ad z\circ\alpha$. Indeed $u$ commutes
+with $e_F$, and on the $e_F$ corner $z$ agrees with $u$. Also
+$zp_E=p_Ez=p_E$. As $z$ commutes with $F$, we have
+$\beta^{-j}(x)=\alpha^{-j}(x)$ for $x\in E$ and $0\le j\le N$.
+
+Let $a\in\Lambda$ be the flip at the identity of $F$. Put $b=(1-a)/2$.
+Let $d$ be the spectral projection for the character of $\Lambda$
+which is negative on that coordinate flip and positive on all other
+coordinate flips. Then $d\le b\le p$, and the $g d g^{-1}$ for
+$g\in F$ are pairwise orthogonal.
+
+Choose an integer $S$ large enough that
+\[
+ S\ge |K|\,|\Lambda|\,(r+2),\qquad M=NS>r.
+\]
+We construct an open tower of length $\ell=M+r+1$. No comparison
+bound will depend on the size of the bit group chosen next.
+
+\subsection{Marker sets}
+Take a finite group $K_*$ containing $K$ and the supports of $z$ and all
+$\beta^{-j}(x)$ for $x\in K$, $0\le j\le r$. This is possible since
+$\beta$ and its inverse preserve $\A$. Choose the alphabet
+$A=\{\pm1\}^{s_0}$ with $m=|A|\ge4\ell(\ell+1)$, and an integer
+$L\ge 2m(\ell+1)$. Put $n=L+2\ell$. Use Lemma~\ref{strings} to place one
+copy of $A$ at each site of $[0,n)$. These groups form a direct product
+with $K_*$. The automorphism $\beta$ sends every site before the last
+to its successor, since $z$ commutes with the target bits.
+
+A label configuration is $\omega\in\Omega=A^n$, specifying one sign
+for each bit. Its spectral projection is
+\[
+           f_\omega=\prod_{i,j}\frac{1+\omega_{i,j} X_{i,j}}2 ,
+\]
+where $X_{i,j}$ is a coordinate involution. Equivalently it is the
+mean of the bit group weighted by that character. These projections
+are pairwise orthogonal and sum to one by expanding the products.
+Each is an eigenprojection for every bit with the indicated sign.
+
+Distinguish the identity of $A$ as marker. For $0\le i<\ell$, let
+$B_i'$ consist of configurations whose first marker in $[i,i+L)$
+exists at a distance from $i$ that is at least $\ell$ and divisible
+by $\ell$. All $|B_i'|$ equal a number $B$ by cyclically reindexing all
+sites. The events are disjoint. If $i<j<\ell$ and $B_i'$ occurs, the
+first marker in that window is also first in $[j,j+L)$. Its distances
+from $i$ and $j$ cannot both be divisible by $\ell$.
+
+Every configuration with no marker in the first $2\ell$ sites and
+some marker in the first $L$ sites belongs to one of these events.
+Use the residue of the first marker's position modulo $\ell$ for $i$.
+The number with an early marker is at most $2\ell|\Omega|/m$,
+by counting the possible early sites. The number without a marker before
+$L$ is at most $m|\Omega|/L$. Indeed insert a marker at any of the
+$L$ sites and remember the erased symbol. This gives an injection
+from the set of such configurations times the set of sites, since
+the inserted marker is unique in that interval. Thus
+\begin{equation}\label{counts}
+ (\ell+1)(|\Omega|-\ell B)\le|\Omega|,\qquad |\Omega|\le(\ell+1)B .
+\end{equation}
+
+Write $e_i=\sum_{\omega\in B_i'}f_\omega$. Then $\beta(e_i)=e_{i+1}$
+for $i+1<\ell$. To see this without any assumption on the last site's
+image, the event at $i$ depends only on the stated window. The product
+$\beta(f_\nu)f_\omega$ vanishes if the labels disagree at any corresponding
+pair of sites in the two windows. Summing over the two partitions gives
+the asserted equality.
+
+Some $w\in H$ centralizing $K_*$ sends the first window to the window
+beginning at $M$. Indeed cyclically shift the bit coordinates by $M$,
+fix $K_*$ pointwise, and apply Lemma~\ref{local} to this automorphism
+of the product. Consequently $w e_0 w^*=e_M$, and $\beta^i(w)$ commutes
+with $K$ for $0\le i\le r$.
+
+\subsection{Closing the tower}
+
+For $0\le i\le r$ put $v_i=\beta^i(w e_0)$. These partial isometries
+from $e_i$ onto $e_{M+i}$ commute with $K$. Their two-dimensional
+blocks have mutually orthogonal supports $a_i=e_i+e_{M+i}$.
+Let
+\[
+ R_i(t)=1+(\cos t-1)a_i+\sin t\,(v_i-v_i^*).
+\]
+Since $(v_i-v_i^*)^2=-a_i$, these are rotations, commuting for distinct
+$i$ and carried into one another by $\beta$ up to the last pair.
+In particular $C=R_0(\pi/2)$ exchanges $e_0,e_M$ by conjugation.
+The automorphism $\gamma=\Ad C\circ\beta$ cycles $e_0,\dots,e_{M-1}$,
+fixes $p$, and has the same negative iterates as $\alpha$ on $E$
+through $N$, since $C$ commutes with $K$.
+
+We will remove the large rotation $C$ by a change of basis at the end.
+Put
+\[
+ D_0=\prod_{i=0}^{r-1}R_i\left(-\tfrac\pi2(1-i/r)\right),\qquad
+ W=D_0 C\,\beta(D_0)^* .
+\]
+Then $\Ad D_0\circ\gamma\circ\Ad D_0^*=\Ad W\circ\beta$. In $D_0 C$
+the initial rotation cancels, and the difference from $\beta(D_0)$
+on each remaining pair is one step, $\pi/(2r)$, including the last
+pair. On mutually orthogonal supports the norm of the sum is the
+largest summand norm. The elementary sine and cosine Lipschitz bounds
+give $\norm{W-1}\le\pi/r$. The unitaries $D_0,W$ commute with $K$.
+
+Define
+\begin{align*}
+ P_i&=\sum_{\substack{0\le j<M\\ j\equiv i\pmod k}} p e_j
+           \qquad (0\le i<k),\\
+ R_0'&=1-\sum_{j<M}e_j,\qquad
+ R_1'=\sum_{\substack{0\le j<M\\N\mid j}}e_j,\qquad q=p R_0'.
+\end{align*}
+Thus $\gamma$ cycles the $P_i$, fixes $q$, and the first $N$ translates
+of $R_1'$ are mutually orthogonal. We have $p R_1'\le P_0$ and
+$p=q+\sum_iP_i$. We must absorb $q$ in norm.
+
+\section{Absorbing the remainder}\label{absorb}
+
+\subsection{An exact comparison commuting with the required group}
+Let $\Omega_0,\Omega_1$ be the sets of labels of $R_0',R_1'$.
+The $M$ levels used so far have $MB$ labels, and exactly $S$ levels
+occur in $R_1'$. Thus $|\Omega_0|=|\Omega|-MB\le(r+2)B$ by
+\eqref{counts}, and
+\[
+ |K|\,|\Lambda|\,|\Omega_0|
+ \le |K|\,|\Lambda|\,(r+2)B\le S B=|\Omega_1|.
+\]
+For each $g\in K$, match a separate copy of the labels of $bR_0'$
+into those of $dR_1'$, using disjoint targets. This is possible since
+there are at most $|\Lambda||\Omega_0|$ source labels per copy and
+exactly $|\Omega_1|$ targets overall. These are characters of the
+same finite elementary abelian group of lamps and bits, and all take
+value $-1$ on $a$. Given a source character $\chi$ and target character
+$\psi$, the map
+\[
+        x\longmapsto
+        \begin{cases}
+           x & \chi(x)=\psi(x),\\
+           ax & \chi(x)\ne\psi(x)
+        \end{cases}
+\]
+is an involutive automorphism interchanging the characters. Indeed
+the exponent of $a$ is additive modulo two and vanishes on $a$.
+It is implemented by conjugation in $H$ by Lemma~\ref{local}.
+For each $g$, sum these conjugating elements multiplied on the right
+by their individual source projections. Orthogonality of the source
+and target families gives elements $y_g$ with
+\[
+         y_g^* y_h=\delta_{gh}\,bR_0',\qquad dR_1' y_g=y_g .
+\]
+
+Let $Y=\sum_{g\in K}g^* b g$. Its support is $p$. Namely, a vector in
+the kernel is fixed by all conjugates of $a$, which generate the simple
+group $K$. The kernel projection is exactly $e_K$. Thus $Y+e_K$ is
+invertible, and $B_*=(Y+e_K)^{-1/2}$ satisfies $B_* Y B_*=p$.
+Consequently
+\[
+ y=\sum_{g\in K}y_g g B_*,\qquad y^*y=pR_0',\qquad yy^*\le dR_1' .
+\]
+Here the cross terms vanish and $R_0'$ commutes with $\C[K]$,
+which contains $B_*$. Put
+\[
+                 v=|F|^{-1/2}\sum_{h\in F} h y h^{-1}.
+\]
+The ranges in the sum are orthogonal because the $h d h^{-1}$ are,
+and their common initial projection $q$ is unchanged by $F$. Thus
+\begin{equation}\label{comparison}
+              v^*v=q,\qquad vv^*\le p R_1',\qquad [v,F]=0 .
+\end{equation}
+
+\subsection{A nearly cyclic family of columns}
+Set $V=J_0^{-1/2}\sum_{j<J_0}\gamma^{jk}(v)$. By \eqref{comparison},
+the summands before scaling have orthogonal ranges, common initial
+projection $q$, and ranges under $P_0$. Thus $V^*V=q$, $VV^*\le P_0$,
+and $\norm{\gamma^k(V)-V}\le2/\sqrt{J_0}$ by telescoping. For
+$0\le i\le k$, $V_i=\gamma^i(V)$ commutes with $E$, since
+$\gamma^{-j}(E)=\alpha^{-j}(E)\subseteq F$ for $0\le j\le N$.
+
+Let $W'$ be the polar unitary of
+\[
+             d'=V_0 V_k^*+(1-V_0V_0^*)(1-V_kV_k^*).
+\]
+Subtract the expression with $V_0$ replaced by $V_k$, which equals
+$1$. This shows that $d'-1$ is supported on $P_0$ and has norm at
+most $3\norm{V_0-V_k}$. The choice of $J_0$ gives invertibility and
+$\norm{W'-1}\le\delta/4$. The relations $d' V_k=V_0=V_0 d'$ and
+$(d')^* V_0=V_k=V_k(d')^*$ follow from $qP_0=0$ and
+$V_0^* V_0=V_k^* V_k=q$. They imply $W' V_k=V_0 W'$ by polar
+decomposition. The unitary commutes with $E$ and $P_0$ and is $1$
+on $1-P_0$. Therefore $\gamma'=\Ad W'\circ\gamma$ cycles the $P_i$,
+fixes $q$, and cycles $V_0,\ldots,V_{k-1}$ exactly.
+
+\subsection{One extra level}
+The columns $q,V_0,\ldots,V_{k-1}$ have mutually orthogonal ranges and
+common initial projection $q$. On this span $\gamma'$ has one fixed
+coordinate and a cyclic shift. Set $\lambda_j=\exp(2\pi\ii j/k)$,
+$\mu_l=\exp(2\pi\ii l/(k+1))$ and
+\[
+ X_j=k^{-1/2}\sum_{a=0}^{k-1}\lambda_j^a V_a,\qquad
+ W''=1+\sum_{j=0}^{k-1}(\overline{\mu_{j+1}}\lambda_j-1)X_jX_j^* .
+\]
+Orthogonality of roots of unity shows $X_i^*X_j=\delta_{ij}q$ and
+$\sum X_jX_j^*=\sum V_jV_j^*$. We have
+$\gamma'(X_j)=\overline{\lambda_j} X_j$. Since $W''q=qW''=q$,
+the action $\Ad W''\circ\gamma'$ on $q,X_0,\ldots,X_{k-1}$ has
+the consecutive eigenvalues $\overline{\mu_l}$, $0\le l\le k$.
+The change of angle is at most $2\pi/k$, giving
+$\norm{W''-1}\le 2\pi/k$. It commutes with $E$. Put $Z_0=q$ and $Z_{j+1}=X_j$. For $0\le i\le k$ set
+\[
+ L_i=(k+1)^{-1/2}\sum_{l=0}^k\overline{\mu_l}^{\,i} Z_l .
+\]
+Then $L_i^*L_j=\delta_{ij}q$ and $\Ad W''\circ\gamma'$ sends
+$L_i$ to $L_{i+1}$ modulo $k+1$. The sum of their range projections
+is $q+\sum_{j<k}V_jV_j^*$ by Fourier orthogonality. The projections $P_i-V_iV_i^*$
+are orthogonal to this block and give the remaining $k$-cycle.
+Together the cycles partition $p$, also when $q=0$.
+
+Conjugate both towers by $D_0$. This fixes their sum $p$. They are
+permuted exactly by $\Ad U\circ\beta$, where
+\[
+ U=D_0 W'' W' C\,\beta(D_0)^*=(D_0 W'' W' D_0^*) W .
+\]
+Thus $\norm{U-1}\le 2\pi/k+\delta/4+\pi/r\le\delta$.
+All the operations preserve commutation with $E$, proving
+Lemma~\ref{towers}. \hfill$\square$
+
+\section{Two completely positive colours}\label{colours}
+
+We now prove the upper bound in Theorem~\ref{main}. Recall from
+\cite[Definition 3.1]{KW} that it suffices to approximate the identity
+on each finite set to arbitrary accuracy by contractive completely
+positive maps
+\[
+            \B\xrightarrow{\ \psi\ } D_0\oplus D_1
+                 \xrightarrow{\ \varphi\ }\B ,
+\]
+where $D_i$ are finite-dimensional and the restriction of $\varphi$
+to each $D_i$ preserves orthogonality of positive elements. We shall
+have $\varphi(X)\varphi(Y)=0$ whenever $X,Y$ are in the same colour
+and $XY=0$.
+
+\begin{lemma}\label{convergence}
+Suppose unital completely positive maps $f_n$ converge on a set of
+unitary generators of a unital $C^*$-algebra to the corresponding
+values of a unital $*$-homomorphism. They converge pointwise in norm
+on the entire algebra. More generally, for a group representation,
+convergence on group generators to the values of another unitary
+representation implies convergence to those values on every group
+element.
+\end{lemma}
+\begin{proof}
+For a unital completely positive map $f$, the matrix with entries
+$f(a_i^*a_j)-f(a_i)^*f(a_j)$ is positive, by adjoining the unit to
+the tuple and taking the Schur complement. The diagonal case gives
+Schwarz and hence contractivity. For the tuple $(x^*,y)$ with $x$
+unitary, the first diagonal block is at most $1$. Write
+$d=f(xy)-f(x)f(y)$ and test the matrix on $(-d,1)$. This gives
+\[
+                   \norm{d}^2\le\norm{f(y^*y)-f(y)^*f(y)} .
+\]
+The right side tends to zero if $y$ is unitary and $f_n(y)$ converges
+to a unitary. Since the maps preserve adjoints, induction on words
+proves the group assertion. Linearity, density and contractivity
+give the algebra assertion.
+\end{proof}
+
+Take $F=B_0$ in Proposition~\ref{patch-prop}. In particular $D\subset\A$,
+so the restriction of $\tau$ to $D$ is faithful. Indeed
+$\tau(x^*x)=\sum |c_h|^2$ for a group polynomial $x=\sum c_h h$ on
+distinct elements. The pairing $(b,c)\mapsto\tau(bc)$ on $D$ is
+nondegenerate. Let $E_D:\B\to D$ be the unique linear map satisfying
+\[
+                     \tau(b E_D(X))=\tau(bX)\quad (b\in D).
+\]
+It fixes $D$, preserves adjoints and is a $D$-bimodule map, by testing
+these identities against $b$ and using traciality.
+
+To check complete positivity, for $a_i\in\B,\ d_i\in D$, put
+$Q=\sum_{i,j} d_i^* E_D(a_i^*a_j)d_j$. This element is self-adjoint
+and for $c\in D$ we have
+\[
+ \tau(c^* Q c)=\tau\left(\Big(\sum_i a_i d_i c\Big)^*
+                                    \Big(\sum_i a_i d_i c\Big)\right)\ge0 .
+\]
+Taking $c$ the square root of the negative part of $Q$ gives positivity
+by faithfulness. These tests imply complete positivity at every size.
+Indeed for $M=[E_D(a_i^*a_j)]$, put $C=(M_-)^{1/2}$ in the matrix
+algebra. Each diagonal entry of $C^*MC$ is positive by the column tests.
+As $C^*MC=-M_-^2$, the sums of squares in every column of $M_-$ vanish,
+so $M_-=0$. Every positive input matrix is a finite sum of matrices
+$[a_i^*a_j]$ by its square root.
+
+\subsection{The incoming map}
+For $\zeta\in\T$ and $N\ge1$ put
+\[
+ C_\zeta=\sum_{a=0}^{N-1}(\bar\zeta V)^a,\qquad
+ \psi_\zeta(X)=N^{-1} E_D(C_\zeta^* X C_\zeta).
+\]
+By \eqref{local-circle}, $E_D(V^l)=0$ for every nonzero $l$.
+Only the diagonal terms survive in $\psi_\zeta(1)$. In $\psi_\zeta(V)$
+the surviving pairs have the left exponent one larger than the right.
+Thus $\psi_\zeta$ is unital completely positive and
+\begin{equation}\label{samples}
+ \psi_\zeta(d)=d,\qquad
+ \psi_\zeta(dV)=(1-1/N)\zeta d \quad(d\in D).
+\end{equation}
+We will use the product of finitely many of these maps.
+
+\subsection{An explicit partition of unity}
+Fix $n\ge1$ and put $I=\{0,\dots,n\}\times\{+,-\}$. Take circle points
+$\zeta_{j,\pm}=x_j\pm\ii\sqrt{1-x_j^2}$ with $x_j=2j/n-1$. Use two
+copies of $D^I$, indexed by $c\in\{0,1\}$. In each copy retain the labels
+with $j\bmod2=c$ and give the other labels weight zero. At a circle
+point $z=x+\ii y$ the retained labels have weights
+\[
+ \left(1-\left|\tfrac{n(x+1)}2-j\right|\right)_+
+ \begin{cases}
+ (\pm y)_+ &0<j<n,\\
+ 1 & j\in\{0,n\}\text{ and sign }+,\\
+ 0 & j\in\{0,n\}\text{ and sign }-.
+ \end{cases}
+\]
+Their sum is strictly positive on the circle. At $z=\pm1$ the endpoint
+label works. Else some $j$ is strictly less than one grid step away and
+the sign can be chosen to give a positive weight. Divide by the total
+to obtain a continuous partition of unity $(h_i)$ for $i=(c,j,\pm)$.
+Two different labels of the same colour have pointwise product zero.
+The parity rule separates different $j$ and the signs separate the two
+labels at the same $j$.
+
+When $h_i(z)>0$, $|x-x_j|<2/n$ and the imaginary coordinates do not
+have opposite strict signs. Hence
+\[
+ |z-\zeta_i|^2\le(x-x_j)^2+|x^2-x_j^2|
+       \le 2|x-x_j|\le4/n .
+\]
+In particular $\norm{\sum_i\zeta_i h_i(V)-V}\le 2/\sqrt n$ by
+continuous functional calculus.
+
+\subsection{The outgoing map and the rank estimate}
+Put $\psi(X)=(\psi_{\zeta_i}(X))_i$, including the unused labels, and
+\[
+                  \varphi((d_i)_i)=\sum_i d_i h_i(V).
+\]
+Every $h_i(V)$ commutes with $D$, so each summand map is completely
+positive by sandwiching the coordinate map by $h_i(V)^{1/2}$.
+The sum is unital and hence contractive on the entire direct sum.
+On a given colour, if $XY=0$ then every same-coordinate product is zero
+and every different-coordinate term vanishes by disjointness. Thus the
+restriction to that colour is exactly order zero. With $D_{\rm fin}=D^I$ the intermediate
+algebra is the finite-dimensional direct sum $D_{\rm fin}\oplus D_{\rm fin}$.
+
+The composite fixes $D$ and by \eqref{samples}, for $\norm{d}\le1$ in $D$,
+\[
+                 \norm{\varphi\psi(dV)-dV}\le 2/\sqrt n +1/N.
+\]
+The finite set $S=\{xT:x\in B_0\}$ generates $G$. For $xT\in S$, the
+element $x b' V$ is within $\eps$ of $xT$ by \eqref{local-circle}.
+Using contractivity for this substitution and reversing it after
+approximation gives error at most $2\eps+2/\sqrt n+1/N$ on $S$.
+Take $\eps\to0$, $n,N\to\infty$. Lemma~\ref{convergence} gives
+convergence on all of $\B$. This gives simultaneous approximation on
+each finite set with any prescribed positive accuracy. We have proved
+$\dr \B\le1$, finishing Theorem~\ref{main}. \hfill$\square$
+
+\appendix
+\section{The full completion from F{\o}lner sets}\label{regular}
+Here is a direct proof of the identification used in the argument.
+Use $\lambda(g)\xi(x)=\xi(g^{-1}x)$ on $\ell^2(G)$ and let $R$ be
+the norm-closed linear span of the $\lambda(g)$. For a unitary
+representation $U$ in any unital $C^*$-algebra and a finite nonempty
+$W\subset G$, put
+\[
+ \Theta_W(X)=\frac{1}{|W|}\sum_{a,b\in W}
+        \langle\delta_a,X\delta_b\rangle U(a)U(b)^*,\qquad X\in R.
+\]
+Here the inner product is linear on the right. The map is unital and
+completely positive. Indeed we compress to the
+coordinates in $W$ and then multiply on the left by the row
+$|W|^{-1/2}[U(a)]_{a\in W}$ and on the right by its adjoint.
+In particular
+\[
+ \Theta_W(\lambda(g))=\frac{|\{b\in W:gb\in W\}|}{|W|}\,U(g).
+\]
+
+For each $n$ take a finite subgroup $L_n\le H$ containing
+$\alpha^{-j}(B_0)$ for $1\le j\le n+1$. Put
+$W_n=\{T^i h:0\le i\le n,\ h\in L_n\}$. Every $xT\in S$ sends
+$T^i h$ to $T^{i+1}\alpha^{-(i+1)}(x)h$. Thus exactly the last
+layer leaves $W_n$, and $\Theta_{W_n}(\lambda(g))=\frac{n}{n+1}U(g)$
+for $g\in S$. In particular $|gW_n\mathbin{\triangle}W_n|/|W_n|
+=2/(n+1)$ on $S$. The same holds for inverses, and subadditivity
+along words gives the F{\o}lner property for every $g\in G$.
+By Lemma~\ref{convergence} the maps converge on $\lambda(g)$ to $U(g)$
+for every $g\in G$. This gives convergence on the group span by
+linearity, then on $R$ by contractivity, density and completeness.
+The limit preserves products and adjoints on that span and hence on $R$.
+It is the unique unital $*$-homomorphism carrying $\lambda(g)$ to $U(g)$.
+The vector functional at $\delta_1$ is a tracial state, as follows on
+pairs of group elements and then by density.
+
+Thus $R=C^*_\lambda(G)$ itself realizes $C^*(G)$. For any other full
+realization the universal properties give maps in both directions
+fixing the group elements. Their composites are identities by density.
+Transporting the two maps of Section~\ref{colours} along this
+$*$-isomorphism preserves all their norm, positivity and zero-product
+conditions.
+
+\section{Formalization and audit}\label{audit}
+
+The theorem \code{eckhardt_wu_counterexample} in
+\href{https://github.com/aliuyar1234/eckhardt-wu-conjecture-ii-lean4/blob/GITHUB_COMMIT_PLACEHOLDER/Audit.lean\#L12-L73}{\code{Audit.lean}}
+has no hypotheses. It produces the semidirect product, local finiteness,
+local conjugacy, finite generation and both growth estimates of
+Proposition~\ref{growth}. It proves membership in every class containing
+finite and abelian groups and closed under directed unions and extensions.
+This gives elementary amenability.
+
+\paragraph{The two completions.}
+The statement specifies the regular action on $\ell^2(G)$, the closed
+linear span of its image and the universal property of
+Appendix~\ref{regular}. It gives the approximations of
+Section~\ref{colours} both for this concrete algebra and for every
+full realization. The two maps through $D\oplus D$ are completely
+positive and contractive. On each summand the return map preserves
+all zero products. The lower bound from $C(\T)$ and the identification
+of $H$ by Hall's uniqueness theorem are separate deductions in the
+paper. The formal proof uses the finite tower construction and makes
+no appeal to a tower theorem for AF corners.
+
+\paragraph{The limit model.}
+Lean chooses admissible finite data by classical choice in
+\code{Stages.lean}. The proof works for all such choices. In the
+formal construction $U$ embeds in $\prod_n B_n/\bigoplus_n B_n$ by
+taking the sequence of later images of each element. Conjugation
+$\sigma$ by the class of $(t_n)_n$ agrees with $\theta$ on $U$ by
+eventual equality. Thus $[x,k]\mapsto\sigma^{-k}(x)$ implements the
+direct limit of Section~\ref{group}. Comparing at a common level gives
+injectivity.
+
+\begin{center}\small
+\begin{tabular}{@{}p{0.44\linewidth}p{0.52\linewidth}@{}}
+\toprule
+Mathematical step & Selected modules in \code{EW/} \\
+\midrule
+Finite permutations and stages & \code{Sheets}, \code{Ports}, \code{Expand}, \code{Stages} \\
+Limit, generation and growth & \code{Limit}, \code{Group}, \code{Balls} \\
+Conjugacy and independent strings & \code{Rich}, \code{Sites}, \code{Strings} \\
+Counting and comparison & \code{Counting}, \code{Shear}, \code{Normalize}, \code{Ladder} \\
+Closing and absorption & \code{Closing}, \code{Place}, \code{TwoTowers}, \code{Rohlin} \\
+Patching and correction & \code{PatchCovariance}, \code{Reduction}, \code{Correction} \\
+Two-colour approximation & \code{Trace}, \code{Sampling}, \code{Interpolation}, \code{LocalCircle} \\
+Regular and full realizations & \code{Regular}, \code{Folner}, \code{Full}, \code{RankGroup} \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Verification.}
+The recorded build used Lean 4.37.0 and Mathlib v4.37.0. The project
+has 107 Lean files and 9,752 lines. The public theorem type refers to
+283 distinct constants from Lean's \code{Init} and Mathlib, with no
+project constants. The proof uses exactly \code{propext},
+\code{Classical.choice} and \code{Quot.sound}. The kernel replay
+covered all 107 modules. A fresh replay of \code{Audit} and its imports
+also passed. The commands and input hashes appear in
+\code{VERIFICATION.md}.
+
+\paragraph{Provenance.}
+AI coding agents operated by Ali Uyar assisted with mathematical
+development, Lean formalization, computation, testing and exposition.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\setlength{\itemsep}{2pt}
+\bibitem{E26}
+C.~Eckhardt, \emph{Strongly quasidiagonal $C^*$-algebras with nuclear
+dimension one and infinite decomposition rank}, \arx{2611.14888} (2026).
+\bibitem{EGM}
+C.~Eckhardt, E.~Gillaspy and P.~McKenney,
+\emph{Finite decomposition rank for virtually nilpotent groups},
+\href{https://doi.org/10.1090/tran/7453}{Trans.\ Amer.\ Math.\ Soc.\ \textbf{371} (2019), 3971--3994}.
+\href{https://arxiv.org/pdf/1706.04142\#page=23}{arXiv:1706.04142}, Question~7.1, p.~23.
+\bibitem{EW}
+C.~Eckhardt and J.~Wu,
+\emph{Nuclear dimension and virtually polycyclic groups},
+\href{https://doi.org/10.1016/j.aim.2025.110768}{Adv.\ Math.\ \textbf{488} (2026), 110768}.
+\href{https://arxiv.org/pdf/2408.07223v2\#page=3}{arXiv:2408.07223v2}, Conjecture II, p.~3.
+\bibitem{Hall}
+P.~Hall, \emph{Some constructions for locally finite groups},
+J.\ London Math.\ Soc.\ \textbf{34} (1959), 305--319.
+\href{https://doi.org/10.1112/jlms/s1-34.3.305}{doi:10.1112/jlms/s1-34.3.305}.
+\bibitem{KW}
+E.~Kirchberg and W.~Winter, \emph{Covering dimension and
+quasidiagonality}, Internat.\ J.\ Math.\ \textbf{15} (2004), 63--85.
+\arx{math/0207164}.
+\bibitem{STW}
+C.~Schafhauser, A.~Tikuisis and S.~White, \emph{Nuclear
+$C^*$-algebras: 99 problems}, \href{https://arxiv.org/pdf/2506.10902v2\#page=74}{arXiv:2506.10902v2},
+Problem LXXXVI, p.~74.
+\end{thebibliography}
+
+\end{document}
